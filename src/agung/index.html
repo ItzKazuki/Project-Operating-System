@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux System Monitor</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#1f2937}
+header{background:#17324d;color:white;padding:24px}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 8px #0001}
+.status{font-size:28px;font-weight:bold}
+pre{white-space:pre-wrap;background:#f7f7f7;padding:12px;border-radius:8px;overflow:auto}
+button{padding:10px 16px;border:0;border-radius:8px;cursor:pointer}
+small{color:#667085}
+</style>
+</head>
+<body>
+<header><h1>Linux System Monitor</h1><p>Monitoring proses, memori, storage, port, dan health-check Linux.</p></header>
+<main>
+<div class="grid">
+<div class="card"><small>Status</small><div id="status" class="status">Checking...</div></div>
+<div class="card"><small>Hostname</small><div id="host">-</div></div>
+<div class="card"><small>Last Update</small><div id="time">-</div></div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Uptime</h3><pre id="uptime">-</pre></div>
+<div class="card"><h3>Memory</h3><pre id="memory">-</pre></div>
+<div class="card"><h3>Disk</h3><pre id="disk">-</pre></div>
+<div class="card"><h3>Top Processes</h3><pre id="processes">-</pre></div>
+<div class="card"><h3>Listening Ports</h3><pre id="ports">-</pre></div>
+</div>
+<div style="margin-top:16px"><button onclick="loadStatus()">Refresh</button></div>
+</main>
+<script>
+async function loadStatus(){
+  const s=document.getElementById('status');
+  try{
+    const r=await fetch('/api/status');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    s.textContent='ONLINE';
+    document.getElementById('host').textContent=d.hostname;
+    document.getElementById('time').textContent=d.time;
+    document.getElementById('uptime').textContent=d.uptime;
+    document.getElementById('memory').textContent=d.memory;
+    document.getElementById('disk').textContent=d.disk;
+    document.getElementById('processes').textContent=d.processes;
+    document.getElementById('ports').textContent=d.ports;
+  }catch(e){ s.textContent='DOWN'; }
+}
+loadStatus();
+setInterval(loadStatus,5000);
+</script>
+</body>
+</html>
