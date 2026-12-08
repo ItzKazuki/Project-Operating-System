@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 BASE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-LOG_DIR="$BASE_DIR/logs"
+LOG_DIR="$BASE_DIR/src/logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="$LOG_DIR/monitor_$(date +%F).log"
 URL="${URL:-http://127.0.0.1:8080/health}"
