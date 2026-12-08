@@ -8,7 +8,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 SITE = BASE / "src" / "index.html"
-LOG_DIR = BASE / "logs"
+LOG_DIR = "logs"
 LOG_DIR.mkdir(exist_ok=True)
 
 def run(cmd):
