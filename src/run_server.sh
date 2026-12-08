@@ -1,20 +1,24 @@
 #!/usr/bin/env bash
 set -u
 
+# setting variabel direktori dasar dan file log
 BASE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 SERVER_SCRIPT="$BASE_DIR/src/server.py"
 LOG_DIR="$BASE_DIR/src/logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="$LOG_DIR/server.log"
 
+# variabel untuk menandai apakah server sudah dicatat sebagai DOWN
 DOWN_LOGGED=0
-SERVER_PID=""
-TAIL_PID=""
+SERVER_PID="" # PID dari proses server Python
+TAIL_PID="" # PID dari proses tail untuk menampilkan log secara live
 
+# Fungsi untuk menulis log dengan timestamp
 write_log() {
     printf '[%s] %s\n' "$(date '+%F %T')" "$1" | tee -a "$LOG_FILE"
 }
 
+# Fungsi untuk membersihkan proses saat server DOWN
 cleanup() {
     if [[ "$DOWN_LOGGED" -eq 0 ]]; then
         DOWN_LOGGED=1
