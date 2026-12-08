@@ -1,0 +1,47 @@
+2026-12-09 03:52:21 - server UP
+2026-12-09 03:52:31 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:32 - 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-09 03:52:32 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:38 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:41 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:41 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:42 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:42 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:42 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:42 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:52:46 - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-09 03:52:50 - 127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+2026-12-09 03:54:42 - server DOWN
+[2026-12-09 04:26:36] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:26:42] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:26:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:26:43] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:26:48] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:26:56] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:26:59] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:27:03] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:27:09] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:27:17] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:27:18] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:27:23] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:27:29] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:27:33] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:27:36] "GET /health HTTP/1.1" 200 -
+[2026-12-09 04:38:11] server DOWN
+[2026-12-09 04:38:18] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:38:46] "GET /health HTTP/1.1" 200 -
+[2026-12-09 04:45:57] server DOWN
+[2026-12-09 04:54:31] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:35] code 404, message Not Found
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /tidak-ada HTTP/1.1" 404 -
+[2026-12-09 04:54:36] server DOWN
+[2026-12-09 04:54:36] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:54:38] "GET /health HTTP/1.1" 200 -
+[2026-12-09 04:54:38] server DOWN

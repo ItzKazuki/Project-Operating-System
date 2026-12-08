@@ -1,0 +1,269 @@
+=== T01: Normal (Layanan Aktif & Health-Check Awal) ===
+Started run_server.sh with PID: 16
+[2026-12-09 04:54:31] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*          
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+100    47  100    47    0     0  24090      0 --:--:-- --:--:-- --:--:-- 47000
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.10.12
+Date: Tue, 08 Dec 2026 20:54:33 GMT
+Content-Type: application/json
+Content-Length: 47
+
+{"status": "OK", "time": "2026-12-09 04:54:33"}
+
+=== 2026-12-09 04:54:33 CST ===
+[Host] <REDACTED_HOST>
+
+[Beban sistem]
+ 04:54:33 up 9 days, 13:39,  0 users,  load average: 0.34, 0.15, 0.11
+
+[Memori]
+               total        used        free      shared  buff/cache   available
+Mem:           3.5Gi       1.1Gi       121Mi        73Mi       2.3Gi       2.0Gi
+Swap:             0B          0B          0B
+
+[Penyimpanan proyek]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        99G   36G   58G  39% /home/<REDACTED_USER>/Workspace/Project-Operating-System
+
+[Port TCP LISTEN]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*          
+
+[5 proses CPU teratas]
+    PID COMMAND         %CPU %MEM
+      1 exe             17.0  3.4
+     26 python3          4.5  0.4
+     13 bash             0.0  0.0
+     15 bash             0.0  0.0
+     16 bash             0.0  0.0
+
+[Proses layanan target]
+13 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+15 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+16 bash ./src/run_server.sh
+26 python3 -u /home/<REDACTED_USER>/Workspace/Project-Operating-System/src/server.py
+
+[HTTP health-check]
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+STATUS: OK (HTTP 200)
+
+[5 log server terakhir]
+[2026-12-09 04:45:57] server DOWN
+[2026-12-09 04:54:31] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+--- server.log tail ---
+[2026-12-09 04:45:57] server DOWN
+[2026-12-09 04:54:31] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+
+=== T02: Normal (Penambahan Entri Log / Append) ===
+
+=== 2026-12-09 04:54:35 CST ===
+[Host] <REDACTED_HOST>
+
+[Beban sistem]
+ 04:54:35 up 9 days, 13:39,  0 users,  load average: 0.34, 0.15, 0.11
+
+[Memori]
+               total        used        free      shared  buff/cache   available
+Mem:           3.5Gi       1.1Gi       119Mi        73Mi       2.3Gi       2.0Gi
+Swap:             0B          0B          0B
+
+[Penyimpanan proyek]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        99G   36G   58G  39% /home/<REDACTED_USER>/Workspace/Project-Operating-System
+
+[Port TCP LISTEN]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*          
+
+[5 proses CPU teratas]
+    PID COMMAND         %CPU %MEM
+      1 exe              9.0  3.4
+     26 python3          2.2  0.4
+     13 bash             0.0  0.0
+     15 bash             0.0  0.0
+     16 bash             0.0  0.0
+
+[Proses layanan target]
+13 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+15 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+16 bash ./src/run_server.sh
+26 python3 -u /home/<REDACTED_USER>/Workspace/Project-Operating-System/src/server.py
+
+[HTTP health-check]
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /health HTTP/1.1" 200 -
+STATUS: OK (HTTP 200)
+
+[5 log server terakhir]
+[2026-12-09 04:54:31] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /health HTTP/1.1" 200 -
+Monitor log file: src/logs/monitor_2026-12-09.log
+7
+
+=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===
+
+=== 2026-12-09 04:54:35 CST ===
+[Host] <REDACTED_HOST>
+
+[Beban sistem]
+ 04:54:35 up 9 days, 13:39,  0 users,  load average: 0.34, 0.15, 0.11
+
+[Memori]
+               total        used        free      shared  buff/cache   available
+Mem:           3.5Gi       1.1Gi       119Mi        73Mi       2.3Gi       2.0Gi
+Swap:             0B          0B          0B
+
+[Penyimpanan proyek]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        99G   36G   58G  39% /home/<REDACTED_USER>/Workspace/Project-Operating-System
+
+[Port TCP LISTEN]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*          
+
+[5 proses CPU teratas]
+    PID COMMAND         %CPU %MEM
+      1 exe              9.5  3.4
+     26 python3          2.2  0.4
+     13 bash             0.0  0.0
+     15 bash             0.0  0.0
+     16 bash             0.0  0.0
+
+[Proses layanan target]
+13 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+15 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+16 bash ./src/run_server.sh
+26 python3 -u /home/<REDACTED_USER>/Workspace/Project-Operating-System/src/server.py
+
+[HTTP health-check]
+127.0.0.1 - - [09/Dec/2026 04:54:35] code 404, message Not Found
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /tidak-ada HTTP/1.1" 404 -
+STATUS: WARNING (HTTP 404)
+
+[5 log server terakhir]
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:35] code 404, message Not Found
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /tidak-ada HTTP/1.1" 404 -
+--- server.log tail ---
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:35] code 404, message Not Found
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /tidak-ada HTTP/1.1" 404 -
+
+=== T04: Gagal (Server Dihentikan & Penanganan Error) ===
+[2026-12-09 04:54:36] server DOWN
+Stopped SERVER_PID: 16
+--- server.log tail ---
+127.0.0.1 - - [09/Dec/2026 04:54:35] code 404, message Not Found
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /tidak-ada HTTP/1.1" 404 -
+[2026-12-09 04:54:36] server DOWN
+
+=== 2026-12-09 04:54:36 CST ===
+[Host] <REDACTED_HOST>
+
+[Beban sistem]
+ 04:54:36 up 9 days, 13:39,  0 users,  load average: 0.47, 0.18, 0.12
+
+[Memori]
+               total        used        free      shared  buff/cache   available
+Mem:           3.5Gi       1.1Gi       119Mi        73Mi       2.3Gi       2.0Gi
+Swap:             0B          0B          0B
+
+[Penyimpanan proyek]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        99G   36G   58G  39% /home/<REDACTED_USER>/Workspace/Project-Operating-System
+
+[Port TCP LISTEN]
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+
+[5 proses CPU teratas]
+    PID COMMAND         %CPU %MEM
+      1 exe              8.0  3.5
+     13 bash             0.0  0.1
+     15 bash             0.0  0.0
+     18 tee              0.0  0.0
+    106 bash             0.0  0.0
+
+[Proses layanan target]
+13 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+15 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+
+[HTTP health-check]
+STATUS: DOWN (tidak dapat terhubung)
+
+[5 log server terakhir]
+127.0.0.1 - - [09/Dec/2026 04:54:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 04:54:35] code 404, message Not Found
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /tidak-ada HTTP/1.1" 404 -
+[2026-12-09 04:54:36] server DOWN
+
+=== T05: Pemulihan (Restart Layanan) ===
+Restarted run_server.sh with PID: 126
+[2026-12-09 04:54:36] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+
+=== 2026-12-09 04:54:38 CST ===
+[Host] <REDACTED_HOST>
+
+[Beban sistem]
+ 04:54:38 up 9 days, 13:39,  0 users,  load average: 0.47, 0.18, 0.12
+
+[Memori]
+               total        used        free      shared  buff/cache   available
+Mem:           3.5Gi       1.1Gi       112Mi        73Mi       2.3Gi       2.0Gi
+Swap:             0B          0B          0B
+
+[Penyimpanan proyek]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        99G   36G   58G  39% /home/<REDACTED_USER>/Workspace/Project-Operating-System
+
+[Port TCP LISTEN]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*          
+
+[5 proses CPU teratas]
+    PID COMMAND         %CPU %MEM
+      1 exe              6.4  3.5
+    134 python3          3.5  0.4
+     13 bash             0.0  0.1
+     15 bash             0.0  0.0
+     18 tee              0.0  0.0
+
+[Proses layanan target]
+13 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+15 bash -c  set -u exec > >(tee /tmp/test_run_output_raw.txt) 2>&1  echo "=== T01: Normal (Layanan Aktif & Health-Check Awal) ===" ./src/run_server.sh & SERVER_PID=$! echo "Started run_server.sh with PID: $SERVER_PID" sleep 2 ss -lnt | grep ":8080" curl --noproxy "*" -i http://127.0.0.1:8080/health echo "" ./src/monitor.sh echo "--- server.log tail ---" tail -n 5 src/logs/server.log  echo "" echo "=== T02: Normal (Penambahan Entri Log / Append) ===" sleep 2 ./src/monitor.sh TODAY=$(date +%Y-%m-%d) echo "Monitor log file: src/logs/monitor_${TODAY}.log" grep -c "STATUS:" "src/logs/monitor_${TODAY}.log"  echo "" echo "=== T03: Edge Case (Endpoint Tidak Ditemukan / HTTP 404) ===" URL=http://127.0.0.1:8080/tidak-ada ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log  echo "" echo "=== T04: Gagal (Server Dihentikan & Penanganan Error) ===" kill -TERM "$SERVER_PID" wait "$SERVER_PID" 2>/dev/null || true echo "Stopped SERVER_PID: $SERVER_PID" echo "--- server.log tail ---" tail -n 3 src/logs/server.log ./src/monitor.sh  echo "" echo "=== T05: Pemulihan (Restart Layanan) ===" ./src/run_server.sh & SERVER_PID2=$! echo "Restarted run_server.sh with PID: $SERVER_PID2" sleep 2 ./src/monitor.sh echo "--- server.log tail ---" tail -n 3 src/logs/server.log kill -TERM "$SERVER_PID2" wait "$SERVER_PID2" 2>/dev/null || true echo "Stopped SERVER_PID2: $SERVER_PID2" echo "=== ALL TESTS COMPLETED ===" 
+126 bash ./src/run_server.sh
+134 python3 -u /home/<REDACTED_USER>/Workspace/Project-Operating-System/src/server.py
+
+[HTTP health-check]
+127.0.0.1 - - [09/Dec/2026 04:54:38] "GET /health HTTP/1.1" 200 -
+STATUS: OK (HTTP 200)
+
+[5 log server terakhir]
+127.0.0.1 - - [09/Dec/2026 04:54:35] "GET /tidak-ada HTTP/1.1" 404 -
+[2026-12-09 04:54:36] server DOWN
+[2026-12-09 04:54:36] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:54:38] "GET /health HTTP/1.1" 200 -
+--- server.log tail ---
+[2026-12-09 04:54:36] server UP
+Linux System Monitor running at http://127.0.0.1:8080
+127.0.0.1 - - [09/Dec/2026 04:54:38] "GET /health HTTP/1.1" 200 -
+[2026-12-09 04:54:38] server DOWN
+Stopped SERVER_PID2: 126
+=== ALL TESTS COMPLETED ===
