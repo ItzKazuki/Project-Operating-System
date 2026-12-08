@@ -1,27 +1,13 @@
 #!/usr/bin/env python3
 import json
-import logging
 import os
-import signal
 import subprocess
-import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 SITE = BASE / "src" / "index.html"
-LOG_DIR = BASE / "src" / "logs"
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-LOG_FILE = LOG_DIR / "server.log"
-
-# Konfigurasi logging thread-safe ke satu file yang sama
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s - %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-)
 
 # fungsi untuk menjalankan command di sistem, jika command tidak tersedia maka akan menampilkan N/A
 def run(cmd):
@@ -76,28 +62,8 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send_error(404)
 
-    # mencatat setiap request HTTP masuk ke file log yang sama
-    def log_message(self, fmt, *args):
-        logging.info("%s - %s", self.address_string(), fmt % args)
-
-def handle_shutdown(signum, frame):
-    sys.exit(0)
-
 # menjalankan server HTTP di localhost pada port 8080
 if __name__ == "__main__":
-    signal.signal(signal.SIGINT, handle_shutdown)
-    signal.signal(signal.SIGTERM, handle_shutdown)
-
     host, port = "127.0.0.1", 8080
-    server = ThreadingHTTPServer((host, port), Handler)
-    server.daemon_threads = True
-
-    logging.info("server UP")
-    print(f"Linux System Monitor running at http://{host}:{port}")
-
-    try:
-        server.serve_forever()
-    finally:
-        logging.info("server DOWN")
-        server.server_close()
-        logging.shutdown()
+    print(f"Linux System Monitor running at http://{host}:{port}", flush=True)
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
